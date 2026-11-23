@@ -7,21 +7,19 @@ using System.Threading.Tasks;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Entity
 {
-    /// <summary>
-    /// Запись о доходе: дата операции, категория, пояснение и сумма.
-    /// </summary>
+    // Сущность Model: одна запись о доходе, без зависимости от интерфейса.
+    // Presenter создает ее из полей диалога, репозиторий хранит, другой Presenter выводит в таблицу.
     internal class Income
     {
+        // Уникальный в пределах репозитория номер назначается в RepositoryIncomes.AddIncome().
         public int Id { get; set; }
-        // Дата самой финансовой операции, а не время создания объекта.
         public DateTime OccurredAt { get; set; }
 
-        // Ссылка на объект категории; её название используется при отображении записи.
+        // Ссылка на категорию из общего справочника; в таблице показывается Category.Name.
         public IncomeCategory Category { get; set; }
 
         public string Comment { get; set; }
 
-        // Сумма хранится целым числом: дробная часть в текущей модели не предусмотрена.
         public int Money { get; set; }
     }
 }

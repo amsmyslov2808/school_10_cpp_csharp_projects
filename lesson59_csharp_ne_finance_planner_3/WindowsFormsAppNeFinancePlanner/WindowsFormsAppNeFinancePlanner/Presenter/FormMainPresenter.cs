@@ -10,12 +10,11 @@ using WindowsFormsAppNeFinancePlanner.View;
 
 namespace WindowsFormsAppNeFinancePlanner.Presenter
 {
-    /// <summary>
-    /// Связывает главную форму с моделью: заполняет таблицу доходов
-    /// и открывает окно добавления дохода.
-    /// </summary>
+    // Presenter связывает главную View с Model: читает доходы и управляет их отображением.
+    // В этой реализации нет интерфейса View: Presenter обращается к контролам конкретной формы.
     internal class FormMainPresenter
     {
+        // View отвечает за интерфейс, Db предоставляет доступ к репозиториям Model.
         private FormMain _formMain;
         private Db _db;
 
@@ -25,25 +24,27 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             _db = db;
         }
 
-        // Таблица заполняется вручную, поэтому перед обновлением удаляем прежние строки.
+        // Вызывается при открытии главной формы и после OK из диалога добавления.
         public void RefreshIncomesDataGrid()
         {
+            // Перестраиваем таблицу по текущей Model, чтобы строки не дублировались.
             _formMain.dataGridViewIncomes.Rows.Clear();
 
-            // Порядок значений должен совпадать с порядком столбцов в дизайнере формы.
+            // Сущность Income содержит категорию как объект; для таблицы берем ее Name.
             foreach(Income income in _db.GetRepositoryIncomes().GetAllIncomes())
             {
                 _formMain.dataGridViewIncomes.Rows.Add(income.Id,income.OccurredAt, income.Category.Name, income.Comment, income.Money);
             }
         }
 
-        // Модальное окно возвращает результат, по которому главная форма решает, обновлять ли таблицу.
         public DialogResult ShowDialogFormAddIncome()
         { 
             FormAddIncome formAddIncome = new FormAddIncome();
-            // Передаём то же хранилище, с которым работает главная форма.
+            // Здесь создается дополнительный Presenter, но он не используется.
+            // Рабочий Presenter диалог создает сам в FormAddIncome_Load через тот же Db.GetInstance().
             FormAddIncomePresenter formAddIncomePresenter = new FormAddIncomePresenter(formAddIncome, _db);
 
+            // Модальный вызов ждет закрытия диалога и передает его результат главной View.
             return formAddIncome.ShowDialog();
         }
 

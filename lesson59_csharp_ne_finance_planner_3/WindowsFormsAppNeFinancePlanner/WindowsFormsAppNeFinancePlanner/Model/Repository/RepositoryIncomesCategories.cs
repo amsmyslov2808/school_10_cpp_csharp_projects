@@ -7,9 +7,7 @@ using WindowsFormsAppNeFinancePlanner.Model.Entity;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 {
-    /// <summary>
-    /// Хранит справочник категорий доходов в памяти приложения.
-    /// </summary>
+    // Часть Model: общий справочник категорий для доходов и списка выбора во View.
     internal class RepositoryIncomesCategories
     {
         private List<IncomeCategory> _incomesCategories;
@@ -21,15 +19,16 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             _currentId = 0;
         }
 
+        // Назначаем Id до использования категории в Income; начальные категории добавляет Db.
         public void AddCategory(IncomeCategory category)
         {
-            // Счётчик не уменьшается при удалении: старые идентификаторы не выдаются повторно.
             _currentId++;
             category.Id = _currentId;
             _incomesCategories.Add(category);
         }
 
-        // Возвращает найденную категорию или null, если такого идентификатора нет.
+        // Db.FillMockData() связывает доход с уже созданным объектом категории через этот поиск.
+        // Если Id не найден, возвращается null.
         public IncomeCategory GetById(int id)
         {
             foreach (IncomeCategory category in _incomesCategories)
@@ -43,13 +42,13 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return null;
         }
 
-        // Возвращается исходный список, поэтому вызывающий код может изменить справочник.
+        // Presenter диалога читает этот внутренний список и помещает категории в ComboBox.
         public List<IncomeCategory> GetAllCategories()
         {
             return _incomesCategories;
         }
 
-        // Удаляет категорию только из справочника; ссылки в существующих доходах сохраняются.
+        // Удаляет только из справочника; ссылки в существующих Income автоматически не меняются.
         public void RemoveCategory(IncomeCategory category)
         {
             _incomesCategories.Remove(category);

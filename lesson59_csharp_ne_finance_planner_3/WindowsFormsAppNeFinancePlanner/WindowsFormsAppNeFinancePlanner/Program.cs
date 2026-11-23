@@ -16,6 +16,7 @@ namespace WindowsFormsAppNeFinancePlanner
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            // Запуск цепочки MVP: главная View при загрузке создаст Presenter и получит общую Model (Db).
             Application.Run(new FormMain());
         }
     }

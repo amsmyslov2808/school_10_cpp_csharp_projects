@@ -7,11 +7,10 @@ using WindowsFormsAppNeFinancePlanner.Model.Entity;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 {
-    /// <summary>
-    /// Хранит доходы в памяти и назначает идентификаторы новым записям.
-    /// </summary>
+    // Часть Model: хранит доходы и предоставляет операции над ними, не зная о View.
     internal class RepositoryIncomes
     {
+        // Список существует только в памяти; общим для форм его делает единственный экземпляр Db.
         private List<Income> _incomes;
         private int _currentId;
 
@@ -23,14 +22,15 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 
         public void AddIncome(Income income)
         {
-            // Идентификатор назначает репозиторий, независимо от значения в переданном объекте.
+            // Id назначает хранилище, поэтому Presenter передает новую сущность без номера.
             _currentId++;
             income.Id = _currentId;
 
             _incomes.Add(income);
         }
 
-        // Возвращается сам список, а не копия: его изменения повлияют на хранилище.
+        // Главный Presenter читает этот список для заполнения таблицы.
+        // Возвращается сам внутренний список, а не копия: его изменения затронут Model.
         public List<Income> GetAllIncomes()
         {
             return _incomes;

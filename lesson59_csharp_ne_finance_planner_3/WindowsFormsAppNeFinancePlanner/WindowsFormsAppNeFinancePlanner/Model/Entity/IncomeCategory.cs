@@ -1,8 +1,7 @@
 ﻿namespace WindowsFormsAppNeFinancePlanner.Model.Entity
 {
-    /// <summary>
-    /// Категория доходов: идентификатор для поиска и название для интерфейса.
-    /// </summary>
+    // Категория дохода из Model: используется и в Income.Category, и в списке выбора диалога.
+    // ComboBox показывает Name через DisplayMember, сохраняя весь объект в SelectedItem.
     public class IncomeCategory
     {
         public int Id { get; set; }

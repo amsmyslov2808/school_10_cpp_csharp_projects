@@ -8,16 +8,13 @@ using WindowsFormsAppNeFinancePlanner.Model.Repository;
 
 namespace WindowsFormsAppNeFinancePlanner.Model
 {
-    /// <summary>
-    /// Общее хранилище приложения: содержит репозитории доходов и их категорий.
-    /// Данные существуют только в памяти и заново создаются при запуске программы.
-    /// </summary>
+    // Model: общая точка доступа к репозиториям. Несмотря на имя Db, данные хранятся в памяти.
+    // Model не знает о формах и Presenter; интерфейс обращается к ней через Presenter.
     internal class Db
     {
         private static Db _instance = null;
 
-        // Формы получают один экземпляр Db, поэтому работают с одними и теми же данными.
-        // Текущая реализация рассчитана на вызовы из одного UI-потока.
+        // Singleton: обе формы получают один Db и видят одни и те же доходы и категории.
         public static Db GetInstance()
         {
             if (_instance == null)
@@ -31,32 +28,35 @@ namespace WindowsFormsAppNeFinancePlanner.Model
         private RepositoryIncomes _repositoryIncomes;
         private RepositoryIncomesCategories _repositoryIncomesCategories;
 
-        // Закрытый конструктор не позволяет создавать отдельные хранилища через new Db().
+        // Закрытый конструктор не позволяет формам случайно создать независимые хранилища.
         private Db()
         {
             _repositoryIncomes = new RepositoryIncomes();
             _repositoryIncomesCategories = new RepositoryIncomesCategories();
 
+            // Начальные учебные данные создаются один раз за запуск, при первом GetInstance().
             FillMockData();
         }
 
+        // Presenter использует этот репозиторий для чтения списка и добавления доходов.
         public RepositoryIncomes GetRepositoryIncomes()
         {
             return _repositoryIncomes;
         }
 
+        // Репозиторий категорий служит источником данных для ComboBox диалога.
         public RepositoryIncomesCategories GetRepositoryIncomesCategories()
         {
             return _repositoryIncomesCategories;
         }
 
-        // Демонстрационные записи создаются один раз, при создании общего хранилища.
+        // Сначала создаем категории, затем связываем доходы с ними по Id.
+        // При завершении приложения данные исчезают: сохранения в файл или настоящую БД пока нет.
         private void FillMockData()
         {
             _repositoryIncomesCategories.AddCategory(new IncomeCategory { Name = "Зарплата" });
             _repositoryIncomesCategories.AddCategory(new IncomeCategory { Name = "Фриланс" });
 
-            // Категории добавлены первыми: репозиторий назначил им идентификаторы 1 и 2.
             _repositoryIncomes.AddIncome(new Income
             {
                 OccurredAt = DateTime.Now,
