@@ -56,6 +56,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.tabPageOutcome = new System.Windows.Forms.TabPage();
             this.tabPageBalance = new System.Windows.Forms.TabPage();
+            this.buttonIncomesResetFilters = new System.Windows.Forms.Button();
             this.tabControl.SuspendLayout();
             this.tabPageIncome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
@@ -108,6 +109,7 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(42)))), ((int)(((byte)(42)))));
+            this.splitContainer1.Panel2.Controls.Add(this.buttonIncomesResetFilters);
             this.splitContainer1.Panel2.Controls.Add(this.buttonIncomesShowResult);
             this.splitContainer1.Panel2.Controls.Add(this.textBoxIncomesMoneyTo);
             this.splitContainer1.Panel2.Controls.Add(this.label7);
@@ -255,6 +257,7 @@
             this.buttonIncomesShowResult.TabIndex = 3;
             this.buttonIncomesShowResult.Text = "Показать";
             this.buttonIncomesShowResult.UseVisualStyleBackColor = false;
+            this.buttonIncomesShowResult.Click += new System.EventHandler(this.buttonIncomesShowResult_Click);
             // 
             // textBoxIncomesMoneyTo
             // 
@@ -332,7 +335,9 @@
             // dateTimePickerIncomesFinishDate
             // 
             this.dateTimePickerIncomesFinishDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.dateTimePickerIncomesFinishDate.CustomFormat = "dd.MM.yyyy HH:mm:ss";
             this.dateTimePickerIncomesFinishDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.dateTimePickerIncomesFinishDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePickerIncomesFinishDate.Location = new System.Drawing.Point(8, 181);
             this.dateTimePickerIncomesFinishDate.Name = "dateTimePickerIncomesFinishDate";
             this.dateTimePickerIncomesFinishDate.Size = new System.Drawing.Size(324, 42);
@@ -353,7 +358,9 @@
             // dateTimePickerIncomesStartDate
             // 
             this.dateTimePickerIncomesStartDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.dateTimePickerIncomesStartDate.CustomFormat = "dd.MM.yyyy HH:mm:ss";
             this.dateTimePickerIncomesStartDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.dateTimePickerIncomesStartDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePickerIncomesStartDate.Location = new System.Drawing.Point(8, 94);
             this.dateTimePickerIncomesStartDate.Name = "dateTimePickerIncomesStartDate";
             this.dateTimePickerIncomesStartDate.Size = new System.Drawing.Size(324, 42);
@@ -405,6 +412,24 @@
             this.tabPageBalance.TabIndex = 2;
             this.tabPageBalance.Text = "Баланс";
             this.tabPageBalance.UseVisualStyleBackColor = true;
+            // 
+            // buttonIncomesResetFilters
+            // 
+            this.buttonIncomesResetFilters.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.buttonIncomesResetFilters.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            this.buttonIncomesResetFilters.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonIncomesResetFilters.FlatAppearance.BorderSize = 0;
+            this.buttonIncomesResetFilters.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(116)))), ((int)(((byte)(18)))));
+            this.buttonIncomesResetFilters.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(161)))), ((int)(((byte)(58)))));
+            this.buttonIncomesResetFilters.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonIncomesResetFilters.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.buttonIncomesResetFilters.Location = new System.Drawing.Point(14, 610);
+            this.buttonIncomesResetFilters.Name = "buttonIncomesResetFilters";
+            this.buttonIncomesResetFilters.Size = new System.Drawing.Size(330, 61);
+            this.buttonIncomesResetFilters.TabIndex = 12;
+            this.buttonIncomesResetFilters.Text = "Сбросить фильтры";
+            this.buttonIncomesResetFilters.UseVisualStyleBackColor = false;
+            this.buttonIncomesResetFilters.Click += new System.EventHandler(this.buttonIncomesResetFilters_Click);
             // 
             // FormMain
             // 
@@ -462,5 +487,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
+        private System.Windows.Forms.Button buttonIncomesResetFilters;
     }
 }

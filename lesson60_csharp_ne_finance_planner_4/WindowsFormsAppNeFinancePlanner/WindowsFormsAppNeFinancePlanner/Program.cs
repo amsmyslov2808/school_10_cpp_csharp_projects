@@ -6,7 +6,6 @@ using System.Windows.Forms;
 
 namespace WindowsFormsAppNeFinancePlanner
 {
-    // Запускает приложение Windows Forms.
     internal static class Program
     {
         /// <summary>
@@ -15,11 +14,9 @@ namespace WindowsFormsAppNeFinancePlanner
         [STAThread]
         static void Main()
         {
-            // Включаем системное оформление элементов управления.
             Application.EnableVisualStyles();
-            // По умолчанию стандартные элементы рисуют текст через TextRenderer.
             Application.SetCompatibleTextRenderingDefault(false);
-            // Запускаем цикл обработки событий с главной формой.
+            // Запускаем цикл обработки событий WinForms и открываем главную форму.
             Application.Run(new FormMain());
         }
     }

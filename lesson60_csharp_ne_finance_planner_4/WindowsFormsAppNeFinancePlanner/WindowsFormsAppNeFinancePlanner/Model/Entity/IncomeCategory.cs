@@ -1,11 +1,9 @@
 ﻿namespace WindowsFormsAppNeFinancePlanner.Model.Entity
 {
-    // Модель категории дохода.
+    // Название категории показываем в форме, а её ID записываем в файл доходов.
     public class IncomeCategory
     {
-        // Идентификатор категории для связи с записями.
         public int Id { get; set; }
-        // Название категории, отображаемое в интерфейсе.
         public string Name { get; set; }
     }
 }

@@ -8,22 +8,17 @@ using WindowsFormsAppNeFinancePlanner.Model.Entity;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 {
-    // Хранит категории доходов и сохраняет их в текстовый файл.
     internal class RepositoryIncomesCategories
     {
-        // Категории, доступные при выборе и загрузке доходов.
         private List<IncomeCategory> _incomesCategories;
-        // Последний выданный идентификатор, который сохраняется вместе со списком.
         private int _currentId;
 
-        // Инициализирует пустой список категорий и счётчик идентификаторов.
         public RepositoryIncomesCategories()
         {
             _incomesCategories = new List<IncomeCategory>();
             _currentId = 0;
         }
 
-        // Присваивает категории следующий идентификатор и добавляет её в список.
         public void AddCategory(IncomeCategory category)
         {
             _currentId++;
@@ -31,7 +26,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             _incomesCategories.Add(category);
         }
 
-        // Ищет категорию по сохранённому идентификатору. Если совпадений нет, возвращает null.
+        // Этот поиск нужен при загрузке доходов, чтобы восстановить связь записи с категорией.
         public IncomeCategory GetById(int id)
         {
             foreach (IncomeCategory category in _incomesCategories)
@@ -45,28 +40,24 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return null;
         }
 
-        // Возвращает текущий список для заполнения выпадающего меню.
         public List<IncomeCategory> GetAllCategories()
         {
             return _incomesCategories;
         }
 
-        // Удаляет переданную категорию из текущего списка.
         public void RemoveCategory(IncomeCategory category)
         {
             _incomesCategories.Remove(category);
         }
 
-        // Перезаписывает файл текущим списком категорий.
         public void SaveData(string fileName)
         {
             StreamWriter writer = new StreamWriter(fileName);
 
-            // Первые две строки содержат количество категорий и последний выданный идентификатор.
+            // Сохраняем размер списка и счётчик ID, затем пишем ID и название каждой категории.
             writer.WriteLine(_incomesCategories.Count);
             writer.WriteLine(_currentId);
 
-            // На каждую категорию приходятся две строки с идентификатором и названием.
             foreach (IncomeCategory category in _incomesCategories)
             {
                 writer.WriteLine(category.Id);
@@ -76,10 +67,9 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             writer.Close();
         }
 
-        // Читает сохранённые категории или использует начальный набор.
         public void LoadData(string fileName, List<IncomeCategory> mockCategories)
         {
-            // При отсутствии файла добавляем начальные категории с новыми идентификаторами.
+            // При первом запуске, пока файла нет, заполняем список начальными категориями.
             if (File.Exists(fileName)==false)
             {
                 foreach (IncomeCategory category in mockCategories)
@@ -94,10 +84,8 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             int count_elems = int.Parse(reader.ReadLine());
             _currentId = int.Parse(reader.ReadLine());
 
-            // Заменяем текущий список записями из файла.
             _incomesCategories.Clear();
 
-            // Восстанавливаем каждую категорию с её прежним идентификатором.
             for (int i = 0; i < count_elems; i++)
             {
                 int id = int.Parse(reader.ReadLine());

@@ -11,35 +11,47 @@ namespace WindowsFormsAppNeFinancePlanner
     /// </summary>
     public partial class FormMain : Form
     {
-        // Презентер связывает главную форму с данными приложения.
         private FormMainPresenter _presenter;
 
         public FormMain()
         {
-            // Создаёт элементы формы и подключает обработчики событий из файла дизайнера.
             InitializeComponent();
         }
 
-        // При загрузке формы подключаем общее хранилище и показываем сохранённые доходы.
         private void FormMain_Load(object sender, EventArgs e)
         {
+            // При открытии формы связываем её с презентером и заполняем таблицу по начальным фильтрам.
             _presenter = new FormMainPresenter(this, Db.GetInstance());
-            _presenter.RefreshIncomesDataGrid();
+
+            _presenter.SetDefaultIncomeFilters();
+
+            _presenter.RefreshIncomesDataGridByFilters();
         }
 
-        // Открываем окно добавления и обновляем таблицу, если окно вернуло OK.
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
         {
+            // Обновляем таблицу по текущим фильтрам, когда диалог возвращает OK.
             if (_presenter.ShowDialogFormAddIncome() == DialogResult.OK)
             {
-                _presenter.RefreshIncomesDataGrid();
+                _presenter.RefreshIncomesDataGridByFilters();
             }
         }
 
-        // При закрытии главной формы сохраняем данные через презентер.
         private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
         {
             _presenter.SaveDataBeforeClose();
+        }
+
+        private void buttonIncomesShowResult_Click(object sender, EventArgs e)
+        {
+            _presenter.RefreshIncomesDataGridByFilters();
+        }
+
+        // Кнопка сброса возвращает начальные значения и сразу обновляет таблицу.
+        private void buttonIncomesResetFilters_Click(object sender, EventArgs e)
+        {
+            _presenter.SetDefaultIncomeFilters();
+            _presenter.RefreshIncomesDataGridByFilters();
         }
     }
 }
