@@ -158,6 +158,7 @@
             this.Controls.Add(this.label1);
             this.Name = "FormAddIncome";
             this.Text = "FormAddIncome";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormAddIncome_FormClosing);
             this.Load += new System.EventHandler(this.FormAddIncome_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

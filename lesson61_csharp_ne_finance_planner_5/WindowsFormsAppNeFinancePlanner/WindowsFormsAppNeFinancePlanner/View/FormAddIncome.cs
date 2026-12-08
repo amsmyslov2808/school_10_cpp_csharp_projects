@@ -7,51 +7,57 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using WindowsFormsAppNeFinancePlanner.Model;
 using WindowsFormsAppNeFinancePlanner.Presenter;
 
 namespace WindowsFormsAppNeFinancePlanner.View
 {
-    // Окно ввода даты, категории, суммы и комментария к доходу.
     public partial class FormAddIncome : Form
     {
+        // Отмечаем нажатие «Добавить доход» или получение OK из окна редактирования категорий.
+        private bool hasChanges = false;
         private FormAddIncomePresenter _presenter;
 
-        // Инициализируем элементы управления, созданные конструктором WinForms.
         public FormAddIncome()
         {
             InitializeComponent();
         }
 
-        // Подключаем презентер и загружаем категории из общего справочника.
         private void FormAddIncome_Load(object sender, EventArgs e)
         {
-            _presenter = new FormAddIncomePresenter(this, Model.Db.GetInstance());
+            _presenter = new FormAddIncomePresenter(this, Db.GetInstance());
             _presenter.FillComboBoxCategories();
         }
 
-        // Вызываем добавление дохода. После возврата из метода окно сообщает OK и закрывается.
         private void buttonAddIncome_Click(object sender, EventArgs e)
         {
             _presenter.AddIncome();
 
-            DialogResult = DialogResult.OK;
+            hasChanges = true;
 
             Close();
         }
 
-        // Закрываем окно без вызова добавления дохода.
         private void buttonCancel_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        // Если окно категорий возвращает OK, перечитываем справочник.
         private void buttonEditCategories_Click(object sender, EventArgs e)
         {
             if (_presenter.ShowDialogFormEditIncomeCategories() == DialogResult.OK)
             {
                 _presenter.FillComboBoxCategories();
 
+                hasChanges = true;
+            }
+        }
+
+        // Сообщаем главному окну, что таблицу нужно обновить, даже при закрытии крестиком.
+        private void FormAddIncome_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (hasChanges == true)
+            {
                 DialogResult = DialogResult.OK;
             }
         }

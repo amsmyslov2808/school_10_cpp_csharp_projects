@@ -10,40 +10,38 @@ using WindowsFormsAppNeFinancePlanner.View;
 
 namespace WindowsFormsAppNeFinancePlanner.Presenter
 {
-    // Загружает категории для формы и передаёт новый доход в репозиторий.
     internal class FormAddIncomePresenter
     {
         private FormAddIncome _formAddIncome;
         private Db _db;
 
-        // Сохраняем ссылки на форму и общее хранилище.
         public FormAddIncomePresenter(FormAddIncome formAddIncome, Db db)
         {
             _formAddIncome = formAddIncome;
             _db = db;
         }
 
-        // Заполняем список объектами категорий, показываем их названия и выбираем первый пункт.
         public void FillComboBoxCategories()
         {
             _formAddIncome.comboBoxCategory.Items.Clear();
 
-            foreach (IncomeCategory category in _db.GetRepositoryIncomesCategories().GetAllCategories())
+            List<IncomeCategory> categories = _db.GetRepositoryIncomesCategories().GetAllCategories();
+
+            foreach (IncomeCategory category in categories)
             {
                 _formAddIncome.comboBoxCategory.Items.Add(category);
             }
 
+            // В списке видно название, а из SelectedItem можно получить саму категорию.
             _formAddIncome.comboBoxCategory.DisplayMember = "Name";
             _formAddIncome.comboBoxCategory.SelectedIndex = 0;
 
         }
 
-        // Считываем поля формы и добавляем запись в память.
         public void AddIncome()
         {
             //todo : добавить проверку на пустые значения
 
-            // При пустой сумме показываем сообщение и выходим до добавления записи.
             if (_formAddIncome.textBoxMoney.Text == "")
             {
                 MessageBox.Show("Введите сумму дохода");
@@ -57,10 +55,8 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             string comment = _formAddIncome.richTextBoxComment.Text;
 
-            // Преобразуем введённую сумму в целое число.
             int money = int.Parse(_formAddIncome.textBoxMoney.Text);
 
-            // Репозиторий присвоит записи идентификатор. Запись на диск выполняется при закрытии главного окна.
             _db.GetRepositoryIncomes().AddIncome(new Income
             {
                 OccurredAt = occurredAt,
@@ -70,13 +66,9 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             });
         }
 
-        // Открываем окно категорий и возвращаем результат, по которому форма решает, нужно ли обновить список.
         public DialogResult ShowDialogFormEditIncomeCategories()
         {
             FormEditIncomeCategories formEditIncomeCategories = new FormEditIncomeCategories();
-
-            FormEditIncomeCategoriesPresenter formEditIncomeCategoriesPresenter = new FormEditIncomeCategoriesPresenter(formEditIncomeCategories, _db);
-
 
             return formEditIncomeCategories.ShowDialog();
         }

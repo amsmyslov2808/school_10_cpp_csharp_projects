@@ -8,12 +8,11 @@ using WindowsFormsAppNeFinancePlanner.Model.Repository;
 
 namespace WindowsFormsAppNeFinancePlanner.Model
 {
-    // Общий объект доступа к репозиториям доходов и их категорий.
     internal class Db
     {
         private static Db _instance = null;
 
-        // Создаём объект при первом обращении и затем возвращаем тот же экземпляр всем формам.
+        // Все формы работают с одними и теми же репозиториями в памяти.
         public static Db GetInstance()
         {
             if (_instance == null)
@@ -27,7 +26,6 @@ namespace WindowsFormsAppNeFinancePlanner.Model
         private RepositoryIncomes _repositoryIncomes;
         private RepositoryIncomesCategories _repositoryIncomesCategories;
 
-        // Создаём репозитории и загружаем данные с диска при первом запуске хранилища.
         private Db()
         {
             _repositoryIncomes = new RepositoryIncomes();
@@ -36,21 +34,19 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             LoadData();
         }
 
-        // Возвращаем репозиторий с записями о доходах.
         public RepositoryIncomes GetRepositoryIncomes()
         {
             return _repositoryIncomes;
         }
 
-        // Возвращаем справочник категорий, общий для всех окон.
         public RepositoryIncomesCategories GetRepositoryIncomesCategories()
         {
             return _repositoryIncomesCategories;
         }
 
-        // Используем начальные категории, если файл справочника ещё отсутствует.
         private void LoadData()
         {
+            // Начальные категории используются, когда файл справочника ещё не создан.
             List<IncomeCategory> defaultIncomeCategories = new List<IncomeCategory>()
             {
                 new IncomeCategory { Name = "Зарплата" },
@@ -60,11 +56,10 @@ namespace WindowsFormsAppNeFinancePlanner.Model
 
             _repositoryIncomesCategories.LoadData("incomes_categories.txt", defaultIncomeCategories);
             
-            // Загружаем доходы после категорий, чтобы связать записи по идентификаторам.
+            // Доходы загружаются после справочника, чтобы найти категорию каждой записи по её ID.
             _repositoryIncomes.LoadData("incomes.txt", _repositoryIncomesCategories);
         }
 
-        // Сохраняем оба списка в отдельных текстовых файлах в рабочей папке приложения.
         public void SaveData()
         {
             _repositoryIncomesCategories.SaveData("incomes_categories.txt");

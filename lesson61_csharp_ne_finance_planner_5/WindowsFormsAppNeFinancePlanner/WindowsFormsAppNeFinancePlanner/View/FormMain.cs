@@ -13,13 +13,11 @@ namespace WindowsFormsAppNeFinancePlanner
     {
         private FormMainPresenter _presenter;
 
-        // Создаём и настраиваем элементы управления кодом из файла конструктора формы.
         public FormMain()
         {
             InitializeComponent();
         }
 
-        // При открытии окна задаём начальные фильтры и показываем подходящие доходы.
         private void FormMain_Load(object sender, EventArgs e)
         {
             _presenter = new FormMainPresenter(this, Db.GetInstance());
@@ -29,7 +27,6 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.RefreshIncomesDataGridByFilters();
         }
 
-        // Обновляем таблицу, когда окно добавления возвращает OK.
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
         {
             if (_presenter.ShowDialogFormAddIncome() == DialogResult.OK)
@@ -38,19 +35,17 @@ namespace WindowsFormsAppNeFinancePlanner
             }
         }
 
-        // После закрытия главного окна сохраняем данные на диск.
+        // Формы меняют общие списки в памяти. На диск записываем их при закрытии главного окна.
         private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
         {
             _presenter.SaveDataBeforeClose();
         }
 
-        // Применяем значения, которые сейчас указаны в полях фильтра.
         private void buttonIncomesShowResult_Click(object sender, EventArgs e)
         {
             _presenter.RefreshIncomesDataGridByFilters();
         }
 
-        // Возвращаем настройки по умолчанию и сразу применяем их.
         private void buttonIncomesResetFilters_Click(object sender, EventArgs e)
         {
             _presenter.SetDefaultIncomeFilters();

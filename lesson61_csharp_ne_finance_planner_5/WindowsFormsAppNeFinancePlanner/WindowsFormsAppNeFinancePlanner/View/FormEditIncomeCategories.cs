@@ -9,61 +9,65 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using WindowsFormsAppNeFinancePlanner.Presenter;
 using WindowsFormsAppNeFinancePlanner.Model;
+using WindowsFormsAppNeFinancePlanner.Model.Entity;
 
 namespace WindowsFormsAppNeFinancePlanner.View
 {
-    // Окно со списком категорий доходов и кнопками управления справочником.
     public partial class FormEditIncomeCategories : Form
     {
-        // Разрешение на закрытие выставляет кнопка закрытия окна.
-        private bool canClose = false;
+        // Флаг отмечает вызов операции, в том числе если презентер отклонил её при проверке.
+        private bool hasChanges = false;
         private FormEditIncomeCategoriesPresenter _presenter;
 
-        // Инициализируем список и кнопки, настроенные в конструкторе формы.
         public FormEditIncomeCategories()
         {
             InitializeComponent();
         }
 
-        // Пока обработчик только выставляет результат OK. Переименование ещё не реализовано.
         private void buttonRenameCategory_Click(object sender, EventArgs e)
         {
-            DialogResult = DialogResult.OK;
+            _presenter.RenameCategory();
+
+            hasChanges = true;
         }
 
-        // Пока обработчик только выставляет результат OK. Удаление ещё не реализовано.
         private void buttonDeleteCategory_Click(object sender, EventArgs e)
         {
-            DialogResult = DialogResult.OK;
+            _presenter.DeleteCategory();
+
+            hasChanges = true;
         }
 
-        // Пока обработчик только выставляет результат OK. Добавление ещё не реализовано.
         private void buttonAddCategory_Click(object sender, EventArgs e)
         {
-            DialogResult = DialogResult.OK;
+            _presenter.AddCategory();
+
+            hasChanges = true;
         }
 
-        // Отменяем попытку закрытия, пока флаг canClose сброшен.
+        // Результат OK просит окно добавления дохода перечитать справочник.
         private void FormEditIncomeCategories_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (canClose == false)
+            if (hasChanges == true)
             {
-                e.Cancel = true;
+                DialogResult = DialogResult.OK;
             }
         }
 
-        // Выставляем флаг, чтобы обработчик FormClosing разрешил закрыть окно.
         private void buttonCloseForm_Click(object sender, EventArgs e)
         {
-            canClose = true;
             Close();
         }
 
-        // Подключаем презентер и заполняем список при открытии окна.
         private void FormEditIncomeCategories_Load(object sender, EventArgs e)
         {
             _presenter = new FormEditIncomeCategoriesPresenter(this, Db.GetInstance());
             _presenter.FillListBoxCategories();
+        }
+
+        private void listBoxCategories_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            textBoxEditCategoryName.Text = ((IncomeCategory)listBoxCategories.SelectedItem).Name;
         }
     }
 }

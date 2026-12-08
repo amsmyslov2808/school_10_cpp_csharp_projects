@@ -58,6 +58,7 @@
             this.listBoxCategories.Name = "listBoxCategories";
             this.listBoxCategories.Size = new System.Drawing.Size(357, 429);
             this.listBoxCategories.TabIndex = 1;
+            this.listBoxCategories.SelectedIndexChanged += new System.EventHandler(this.listBoxCategories_SelectedIndexChanged);
             // 
             // label2
             // 

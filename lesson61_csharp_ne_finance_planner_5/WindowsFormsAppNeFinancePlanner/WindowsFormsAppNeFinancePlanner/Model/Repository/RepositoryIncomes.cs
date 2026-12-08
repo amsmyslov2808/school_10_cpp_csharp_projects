@@ -8,21 +8,17 @@ using WindowsFormsAppNeFinancePlanner.Model.Entity;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 {
-    // Хранит доходы в памяти, фильтрует их и читает или записывает текстовый файл.
     internal class RepositoryIncomes
     {
         private List<Income> _incomes;
-        // Последний выданный идентификатор сохраняется между запусками.
         private int _currentId;
 
-        // Начинаем с пустого списка и нулевого счётчика идентификаторов.
         public RepositoryIncomes()
         {
             _incomes = new List<Income>();
             _currentId = 0;
         }
 
-        // Выдаём записи следующий идентификатор и добавляем её в список.
         public void AddIncome(Income income)
         {
             _currentId++;
@@ -31,13 +27,23 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             _incomes.Add(income);
         }
 
-        // Возвращаем весь список доходов без фильтрации.
         public List<Income> GetAllIncomes()
         {
             return _incomes;
         }
 
-        // Отбираем доходы по дате, категории и сумме. Границы даты и суммы включены.
+        public bool HasIncomesByCategoryId(int categoryId)
+        {
+            foreach (Income income in _incomes)
+            {
+                if (income.Category.Id == categoryId)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+       
         public List<Income> GetIncomesByFilters(DateTime startDateTime, DateTime finishDateTime, int categoryId, int moneyFrom, int moneyTo)
         {
             List<Income> filteredIncomes = new List<Income>();
@@ -49,7 +55,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                     continue;
                 }
 
-                // Идентификатор 0 соответствует пункту «Все» и отключает фильтр по категории.
+                // ID 0 соответствует пункту «Все» и отключает фильтр по категории.
                 if (categoryId != 0 && income.Category.Id != categoryId)
                 {
                     continue;
@@ -66,19 +72,19 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return filteredIncomes;
         }
 
-        // В первых двух строках файла хранятся число записей и последний выданный идентификатор.
         public void SaveData(string fileName)
         {
             StreamWriter writer = new StreamWriter(fileName);
 
+            // В начале файла храним число записей и последний выданный ID.
             writer.WriteLine(_incomes.Count);
             writer.WriteLine(_currentId);
 
             foreach (Income income in _incomes)
             {
-                // Каждый доход занимает пять строк. Категорию записываем по её идентификатору.
                 writer.WriteLine(income.Id);
                 writer.WriteLine(income.OccurredAt);
+                // В файле доходов достаточно ID. Название хранится в справочнике.
                 writer.WriteLine(income.Category.Id);
                 writer.WriteLine(income.Comment);
                 writer.WriteLine(income.Money);
@@ -88,7 +94,6 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             writer.Close();
         }
 
-        // Если файла ещё нет, список остаётся в исходном состоянии.
         public void LoadData(string fileName, RepositoryIncomesCategories repositoryIncomesCategories)
         {
             if (File.Exists(fileName) == false)
@@ -98,7 +103,6 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 
             StreamReader reader = new StreamReader(fileName);
 
-            // Читаем число записей и восстанавливаем счётчик для следующих добавлений.
             int count_elems = int.Parse(reader.ReadLine());
             _currentId = int.Parse(reader.ReadLine());
 
@@ -111,7 +115,6 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                 DateTime occurredAt = DateTime.Parse(reader.ReadLine());
                 
                 int categoryId = int.Parse(reader.ReadLine());
-                // По сохранённому идентификатору находим объект категории в справочнике.
                 IncomeCategory category = repositoryIncomesCategories.GetById(categoryId);
 
                 string comment = reader.ReadLine();
