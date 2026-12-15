@@ -36,7 +36,8 @@ namespace WindowsFormsAppNeFinancePlanner.View
             hasChanges = true;
         }
 
-        private void buttonCancel_Click(object sender, EventArgs e)
+        // Закрываем окно. Обработчик FormClosing передаст результат главной форме.
+        private void buttonClose_Click(object sender, EventArgs e)
         {
             Close();
         }

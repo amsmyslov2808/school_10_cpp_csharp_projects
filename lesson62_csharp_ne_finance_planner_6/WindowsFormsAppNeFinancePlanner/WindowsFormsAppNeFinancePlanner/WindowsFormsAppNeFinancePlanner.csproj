@@ -54,8 +54,12 @@
     <Compile Include="Model\Entity\IncomeCategory.cs" />
     <Compile Include="Model\Repository\RepositoryIncomes.cs" />
     <Compile Include="Model\Repository\RepositoryIncomesCategories.cs" />
+    <Compile Include="Model\Repository\RepositoryOutcomes.cs" />
+    <Compile Include="Model\Repository\RepositoryOutcomesCategories.cs" />
     <Compile Include="Presenter\FormAddIncomePresenter.cs" />
+    <Compile Include="Presenter\FormAddOutcomePresenter.cs" />
     <Compile Include="Presenter\FormEditIncomeCategoriesPresenter.cs" />
+    <Compile Include="Presenter\FormEditOutcomeCategoriesPresenter.cs" />
     <Compile Include="Presenter\FormMainPresenter.cs" />
     <Compile Include="Presenter\PresenterUtils.cs" />
     <Compile Include="View\FormAddIncome.cs">
@@ -64,11 +68,23 @@
     <Compile Include="View\FormAddIncome.Designer.cs">
       <DependentUpon>FormAddIncome.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\FormAddOutcome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormAddOutcome.Designer.cs">
+      <DependentUpon>FormAddOutcome.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\FormEditIncomeCategories.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="View\FormEditIncomeCategories.Designer.cs">
       <DependentUpon>FormEditIncomeCategories.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormEditOutcomeCategories.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormEditOutcomeCategories.Designer.cs">
+      <DependentUpon>FormEditOutcomeCategories.cs</DependentUpon>
     </Compile>
     <Compile Include="View\FormMain.cs">
       <SubType>Form</SubType>
@@ -94,8 +110,14 @@
     <EmbeddedResource Include="View\FormAddIncome.resx">
       <DependentUpon>FormAddIncome.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="View\FormAddOutcome.resx">
+      <DependentUpon>FormAddOutcome.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\FormEditIncomeCategories.resx">
       <DependentUpon>FormEditIncomeCategories.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormEditOutcomeCategories.resx">
+      <DependentUpon>FormEditOutcomeCategories.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>

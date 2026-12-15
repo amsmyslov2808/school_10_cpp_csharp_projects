@@ -25,6 +25,11 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.SetDefaultIncomeFilters();
 
             _presenter.RefreshIncomesDataGridByFilters();
+
+            // Заполняем вкладку расходов с фильтрами по умолчанию при открытии окна.
+            _presenter.SetDefaultOutcomeFilters();
+
+            _presenter.RefreshOutcomesDataGridByFilters();
         }
 
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
@@ -32,6 +37,20 @@ namespace WindowsFormsAppNeFinancePlanner
             if (_presenter.ShowDialogFormAddIncome() == DialogResult.OK)
             {
                 _presenter.RefreshIncomesDataGridByFilters();
+            }
+        }
+
+        private void buttonOutcomesAddNewOutcome_Click(object sender, EventArgs e)
+        {
+            if (_presenter.ShowDialogFormAddOutcome() == DialogResult.OK)
+            {
+                // После редактирования справочника сохраняем выбранную категорию, если она ещё есть.
+                object selectedCategory = comboBoxOutcomesCategories.SelectedItem;
+                _presenter.FillComboBoxOutcomeCategories();
+                // Если прежнего пункта уже нет, выбираем «Все» в начале списка.
+                comboBoxOutcomesCategories.SelectedIndex = Math.Max(0, comboBoxOutcomesCategories.Items.IndexOf(selectedCategory));
+
+                _presenter.RefreshOutcomesDataGridByFilters();
             }
         }
 
@@ -50,6 +69,28 @@ namespace WindowsFormsAppNeFinancePlanner
         {
             _presenter.SetDefaultIncomeFilters();
             _presenter.RefreshIncomesDataGridByFilters();
+        }
+
+        private void buttonOutcomesShowResult_Click(object sender, EventArgs e)
+        {
+            _presenter.RefreshOutcomesDataGridByFilters();
+        }
+
+        // Сбрасываем поля и сразу обновляем таблицу по значениям по умолчанию.
+        private void buttonOutcomesResetFilters_Click(object sender, EventArgs e)
+        {
+            _presenter.SetDefaultOutcomeFilters();
+            _presenter.RefreshOutcomesDataGridByFilters();
+        }
+
+        private void buttonDeleteSelectedIncome_Click(object sender, EventArgs e)
+        {
+            _presenter.DeleteSelectedIncome();
+        }
+
+        private void buttonDeleteSelectedOutcome_Click(object sender, EventArgs e)
+        {
+            _presenter.DeleteSelectedOutcome();
         }
     }
 }

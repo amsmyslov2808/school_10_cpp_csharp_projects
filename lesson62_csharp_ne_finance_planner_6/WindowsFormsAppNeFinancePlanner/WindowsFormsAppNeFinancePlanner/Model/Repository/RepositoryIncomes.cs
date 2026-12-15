@@ -44,6 +44,20 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return false;
         }
        
+        // Удаляем доход по ID из выбранной строки таблицы. Если доход уже отсутствует, возвращаем false.
+        public bool DeleteIncomeById(int id)
+        {
+            foreach (Income income in _incomes)
+            {
+                if (income.Id == id)
+                {
+                    _incomes.Remove(income);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public List<Income> GetIncomesByFilters(DateTime startDateTime, DateTime finishDateTime, int categoryId, int moneyFrom, int moneyTo)
         {
             // Доходы на границах диапазонов даты и суммы включаются в результат.

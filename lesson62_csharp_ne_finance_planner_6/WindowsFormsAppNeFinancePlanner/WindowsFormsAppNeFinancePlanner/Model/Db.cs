@@ -25,11 +25,15 @@ namespace WindowsFormsAppNeFinancePlanner.Model
 
         private RepositoryIncomes _repositoryIncomes;
         private RepositoryIncomesCategories _repositoryIncomesCategories;
+        private RepositoryOutcomes _repositoryOutcomes;
+        private RepositoryOutcomesCategories _repositoryOutcomesCategories;
 
         private Db()
         {
             _repositoryIncomes = new RepositoryIncomes();
             _repositoryIncomesCategories = new RepositoryIncomesCategories();
+            _repositoryOutcomes = new RepositoryOutcomes();
+            _repositoryOutcomesCategories = new RepositoryOutcomesCategories();
 
             LoadData();
         }
@@ -42,6 +46,18 @@ namespace WindowsFormsAppNeFinancePlanner.Model
         public RepositoryIncomesCategories GetRepositoryIncomesCategories()
         {
             return _repositoryIncomesCategories;
+        }
+
+        // Все окна расходов используют один список операций в памяти.
+        public RepositoryOutcomes GetRepositoryOutcomes()
+        {
+            return _repositoryOutcomes;
+        }
+
+        // Редактор и фильтры получают категории из общего справочника расходов.
+        public RepositoryOutcomesCategories GetRepositoryOutcomesCategories()
+        {
+            return _repositoryOutcomesCategories;
         }
 
         private void LoadData()
@@ -58,6 +74,21 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             
             // Сначала загружаем справочник, чтобы связать каждый доход с категорией по её ID.
             _repositoryIncomes.LoadData("incomes.txt", _repositoryIncomesCategories);
+
+            // При первом запуске эти категории заполняют справочник расходов.
+            List<OutcomeCategory> defaultOutcomeCategories = new List<OutcomeCategory>()
+            {
+                new OutcomeCategory { Name = "Еда" },
+                new OutcomeCategory { Name = "Транспорт" },
+                new OutcomeCategory { Name = "Здоровье" },
+                new OutcomeCategory { Name = "Развлечения" },
+                new OutcomeCategory { Name = "Жильё" }
+            };
+
+            _repositoryOutcomesCategories.LoadData("outcome_categories.txt", defaultOutcomeCategories);
+
+            // Загружаем расходы после справочника, чтобы найти категорию каждой операции по ID.
+            _repositoryOutcomes.LoadData("outcome.txt", _repositoryOutcomesCategories);
         }
 
         public void SaveData()
@@ -65,6 +96,11 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             _repositoryIncomesCategories.SaveData("incomes_categories.txt");
 
             _repositoryIncomes.SaveData("incomes.txt");
+
+            // Сохраняем расходы и их справочник в отдельных файлах.
+            _repositoryOutcomesCategories.SaveData("outcome_categories.txt");
+
+            _repositoryOutcomes.SaveData("outcome.txt");
         }
 
 

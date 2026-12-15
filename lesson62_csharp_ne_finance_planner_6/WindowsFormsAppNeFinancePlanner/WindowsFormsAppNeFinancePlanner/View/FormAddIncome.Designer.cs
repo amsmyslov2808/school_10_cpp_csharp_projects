@@ -37,14 +37,17 @@
             this.buttonEditCategories = new System.Windows.Forms.Button();
             this.textBoxMoney = new System.Windows.Forms.TextBox();
             this.richTextBoxComment = new System.Windows.Forms.RichTextBox();
-            this.buttonCancel = new System.Windows.Forms.Button();
+            this.buttonClose = new System.Windows.Forms.Button();
             this.buttonAddIncome = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(23, 32);
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.label1.Location = new System.Drawing.Point(24, 28);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(147, 25);
             this.label1.TabIndex = 0;
@@ -53,7 +56,10 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(23, 135);
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.label2.Location = new System.Drawing.Point(24, 137);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(192, 25);
             this.label2.TabIndex = 1;
@@ -62,7 +68,10 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(23, 255);
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.label3.Location = new System.Drawing.Point(24, 245);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(133, 25);
             this.label3.TabIndex = 2;
@@ -71,7 +80,10 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(23, 365);
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.label4.Location = new System.Drawing.Point(24, 352);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(321, 25);
             this.label4.TabIndex = 3;
@@ -81,72 +93,105 @@
             // 
             this.dateTimePickerOccurredAt.CustomFormat = "dd.MM.yyyy HH:mm:ss";
             this.dateTimePickerOccurredAt.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePickerOccurredAt.Location = new System.Drawing.Point(28, 70);
+            this.dateTimePickerOccurredAt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.dateTimePickerOccurredAt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.dateTimePickerOccurredAt.Location = new System.Drawing.Point(28, 72);
             this.dateTimePickerOccurredAt.Name = "dateTimePickerOccurredAt";
-            this.dateTimePickerOccurredAt.Size = new System.Drawing.Size(525, 31);
+            this.dateTimePickerOccurredAt.Size = new System.Drawing.Size(664, 42);
             this.dateTimePickerOccurredAt.TabIndex = 4;
             // 
             // comboBoxCategory
             // 
             this.comboBoxCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxCategory.FormattingEnabled = true;
-            this.comboBoxCategory.Location = new System.Drawing.Point(28, 175);
+            this.comboBoxCategory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.comboBoxCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.comboBoxCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.comboBoxCategory.Location = new System.Drawing.Point(28, 181);
             this.comboBoxCategory.Name = "comboBoxCategory";
-            this.comboBoxCategory.Size = new System.Drawing.Size(368, 33);
+            this.comboBoxCategory.Size = new System.Drawing.Size(438, 44);
             this.comboBoxCategory.TabIndex = 5;
             // 
             // buttonEditCategories
             // 
-            this.buttonEditCategories.Location = new System.Drawing.Point(438, 175);
+            this.buttonEditCategories.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            this.buttonEditCategories.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonEditCategories.FlatAppearance.BorderSize = 0;
+            this.buttonEditCategories.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(116)))), ((int)(((byte)(18)))));
+            this.buttonEditCategories.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(161)))), ((int)(((byte)(58)))));
+            this.buttonEditCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonEditCategories.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.buttonEditCategories.Location = new System.Drawing.Point(482, 181);
             this.buttonEditCategories.Name = "buttonEditCategories";
-            this.buttonEditCategories.Size = new System.Drawing.Size(237, 86);
+            this.buttonEditCategories.Size = new System.Drawing.Size(210, 44);
             this.buttonEditCategories.TabIndex = 6;
-            this.buttonEditCategories.Text = "Редактировать категории";
-            this.buttonEditCategories.UseVisualStyleBackColor = true;
+            this.buttonEditCategories.Text = "Категории…";
+            this.buttonEditCategories.UseVisualStyleBackColor = false;
             this.buttonEditCategories.Click += new System.EventHandler(this.buttonEditCategories_Click);
             // 
             // textBoxMoney
             // 
-            this.textBoxMoney.Location = new System.Drawing.Point(28, 298);
+            this.textBoxMoney.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.textBoxMoney.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBoxMoney.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.textBoxMoney.Location = new System.Drawing.Point(28, 289);
             this.textBoxMoney.Name = "textBoxMoney";
-            this.textBoxMoney.Size = new System.Drawing.Size(307, 31);
+            this.textBoxMoney.Size = new System.Drawing.Size(664, 42);
             this.textBoxMoney.TabIndex = 7;
             // 
             // richTextBoxComment
             // 
-            this.richTextBoxComment.Location = new System.Drawing.Point(28, 409);
+            this.richTextBoxComment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.richTextBoxComment.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.richTextBoxComment.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.richTextBoxComment.Location = new System.Drawing.Point(28, 396);
             this.richTextBoxComment.Name = "richTextBoxComment";
-            this.richTextBoxComment.Size = new System.Drawing.Size(658, 179);
+            this.richTextBoxComment.Size = new System.Drawing.Size(664, 216);
             this.richTextBoxComment.TabIndex = 8;
             this.richTextBoxComment.Text = "";
             // 
-            // buttonCancel
-            // 
-            this.buttonCancel.Location = new System.Drawing.Point(301, 628);
-            this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(127, 64);
-            this.buttonCancel.TabIndex = 9;
-            this.buttonCancel.Text = "Закрыть";
-            this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            // buttonClose
+            //
+            this.buttonClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            this.buttonClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonClose.FlatAppearance.BorderSize = 0;
+            this.buttonClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(116)))), ((int)(((byte)(18)))));
+            this.buttonClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(161)))), ((int)(((byte)(58)))));
+            this.buttonClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.buttonClose.Location = new System.Drawing.Point(274, 650);
+            this.buttonClose.Name = "buttonClose";
+            this.buttonClose.Size = new System.Drawing.Size(152, 61);
+            this.buttonClose.TabIndex = 9;
+            this.buttonClose.Text = "Закрыть";
+            this.buttonClose.UseVisualStyleBackColor = false;
+            this.buttonClose.Click += new System.EventHandler(this.buttonClose_Click);
             // 
             // buttonAddIncome
             // 
-            this.buttonAddIncome.Location = new System.Drawing.Point(434, 628);
+            this.buttonAddIncome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            this.buttonAddIncome.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonAddIncome.FlatAppearance.BorderSize = 0;
+            this.buttonAddIncome.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(116)))), ((int)(((byte)(18)))));
+            this.buttonAddIncome.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(161)))), ((int)(((byte)(58)))));
+            this.buttonAddIncome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonAddIncome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.buttonAddIncome.Location = new System.Drawing.Point(440, 650);
             this.buttonAddIncome.Name = "buttonAddIncome";
-            this.buttonAddIncome.Size = new System.Drawing.Size(252, 64);
+            this.buttonAddIncome.Size = new System.Drawing.Size(252, 61);
             this.buttonAddIncome.TabIndex = 10;
             this.buttonAddIncome.Text = "Добавить доход";
-            this.buttonAddIncome.UseVisualStyleBackColor = true;
+            this.buttonAddIncome.UseVisualStyleBackColor = false;
             this.buttonAddIncome.Click += new System.EventHandler(this.buttonAddIncome_Click);
             // 
             // FormAddIncome
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(717, 704);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(192F, 192F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            this.ClientSize = new System.Drawing.Size(720, 740);
             this.Controls.Add(this.buttonAddIncome);
-            this.Controls.Add(this.buttonCancel);
+            this.Controls.Add(this.buttonClose);
             this.Controls.Add(this.richTextBoxComment);
             this.Controls.Add(this.textBoxMoney);
             this.Controls.Add(this.buttonEditCategories);
@@ -156,8 +201,14 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "FormAddIncome";
-            this.Text = "FormAddIncome";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Новый доход";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormAddIncome_FormClosing);
             this.Load += new System.EventHandler(this.FormAddIncome_Load);
             this.ResumeLayout(false);
@@ -172,7 +223,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button buttonEditCategories;
-        private System.Windows.Forms.Button buttonCancel;
+        private System.Windows.Forms.Button buttonClose;
         private System.Windows.Forms.Button buttonAddIncome;
         internal System.Windows.Forms.DateTimePicker dateTimePickerOccurredAt;
         internal System.Windows.Forms.ComboBox comboBoxCategory;
