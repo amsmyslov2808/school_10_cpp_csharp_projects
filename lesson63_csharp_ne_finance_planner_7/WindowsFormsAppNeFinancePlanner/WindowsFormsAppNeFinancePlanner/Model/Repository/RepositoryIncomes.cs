@@ -68,7 +68,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                     continue;
                 }
 
-                // ID 0 соответствует пункту «Все» и отключает фильтр по категории.
+                // ID 0 соответствует пункту «Все», поэтому пропускаем проверку категории.
                 if (categoryId != 0 && income.Category.Id != categoryId)
                 {
                     continue;
@@ -85,6 +85,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return filteredIncomes;
         }
 
+        // Выборка для вкладки баланса учитывает только период и включает обе его границы.
         public List<Income> GetIncomesFromDateToDate(DateTime startDateTime, DateTime finishDateTime)
         {
             List<Income> filteredIncomes = new List<Income>();
@@ -130,7 +131,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return new List<string>(distinctCategories);
         }
 
-        // Для каждой категории, встречающейся за выбранный период, суммируем операции по её названию.
+        // Берём категории, встречающиеся в операциях за период, и суммируем операции по названию категории.
         public List<IncomeByCategory> GetIncomesByCategoryFromDateToDate(DateTime startDateTime, DateTime finishDateTime)
         {
             List<IncomeByCategory> incomesByCategory = new List<IncomeByCategory>();
@@ -166,7 +167,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
         {
             StreamWriter writer = new StreamWriter(fileName);
 
-            // Первые две строки содержат число записей и последний выданный ID.
+            // В заголовке файла храним число записей и счётчик ID, чтобы продолжить нумерацию после загрузки.
             writer.WriteLine(_incomes.Count);
             writer.WriteLine(_currentId);
 
@@ -204,7 +205,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                 DateTime occurredAt = DateTime.Parse(reader.ReadLine());
                 
                 int categoryId = int.Parse(reader.ReadLine());
-                // По сохранённому ID восстанавливаем ссылку на объект из справочника категорий.
+                // Восстанавливаем ссылку на категорию из общего справочника по сохранённому ID.
                 IncomeCategory category = repositoryIncomesCategories.GetById(categoryId);
 
                 string comment = reader.ReadLine();

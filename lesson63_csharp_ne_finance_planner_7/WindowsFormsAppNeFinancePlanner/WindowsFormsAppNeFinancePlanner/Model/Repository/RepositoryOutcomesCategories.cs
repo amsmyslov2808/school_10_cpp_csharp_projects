@@ -66,8 +66,8 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
         {
             StreamWriter writer = new StreamWriter(fileName);
 
-            // Сохраняем число категорий, последний выданный ID и пары «ID — название».
             writer.WriteLine(_outcomesCategories.Count);
+            // Сохраняем счётчик отдельно от числа категорий, чтобы не переиспользовать ID после удаления.
             writer.WriteLine(_currentId);
 
             foreach (OutcomeCategory category in _outcomesCategories)
@@ -81,9 +81,9 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 
         public void LoadData(string fileName, List<OutcomeCategory> mockCategories)
         {
-            // Если файла ещё нет, заполняем справочник расходов начальными категориями.
             if (File.Exists(fileName)==false)
             {
+                // Если файла ещё нет, подставляем стандартный набор категорий.
                 foreach (OutcomeCategory category in mockCategories)
                 {
                     AddCategory(category);

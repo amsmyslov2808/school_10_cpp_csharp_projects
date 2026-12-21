@@ -8,11 +8,11 @@ using WindowsFormsAppNeFinancePlanner.Model.Repository;
 
 namespace WindowsFormsAppNeFinancePlanner.Model
 {
+    // Общий объект хранилища позволяет всем формам работать с одними и теми же репозиториями.
     internal class Db
     {
         private static Db _instance = null;
 
-        // Все формы используют один набор репозиториев. Данные загружаются при первом обращении.
         public static Db GetInstance()
         {
             if (_instance == null)
@@ -58,7 +58,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             return _repositoryOutcomesCategories;
         }
 
-        // Сначала загружаем категории. При чтении операций репозиторий ищет категорию по сохранённому ID.
+        // Сначала загружаем справочники категорий, чтобы при чтении операций найти их категории по ID.
         private void LoadData()
         {
             List<IncomeCategory> defaultIncomeCategories = new List<IncomeCategory>()
@@ -86,6 +86,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             _repositoryOutcomes.LoadData("outcome.txt", _repositoryOutcomesCategories);
         }
 
+        // При закрытии главной формы сохраняем справочники и операции в текстовые файлы рабочей папки.
         public void SaveData()
         {
             _repositoryIncomesCategories.SaveData("incomes_categories.txt");

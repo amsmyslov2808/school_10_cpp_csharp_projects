@@ -1,15 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using WindowsFormsAppNeFinancePlanner.Model;
 using WindowsFormsAppNeFinancePlanner.Model.Entity;
 using WindowsFormsAppNeFinancePlanner.View;
 
 namespace WindowsFormsAppNeFinancePlanner.Presenter
 {
+    // Связывает главную форму с репозиториями операций и категорий.
     internal class FormMainPresenter
     {
         private FormMain _formMain;
@@ -25,7 +28,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         {
             _formMain.comboBoxIncomesCategories.Items.Clear();
 
-            // У пункта «Все» служебный ID 0, который репозиторий распознаёт при фильтрации.
+            // Нулевой ID означает выбор всех категорий в фильтре.
             _formMain.comboBoxIncomesCategories.Items.Add(new IncomeCategory { Id = 0, Name = "Все" });
 
             foreach (IncomeCategory category in _db.GetRepositoryIncomesCategories().GetAllCategories())
@@ -37,10 +40,10 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             _formMain.comboBoxIncomesCategories.SelectedIndex = 0;
         }
 
-        // По умолчанию показываем доходы за текущий месяц с суммой от 0 до 1 000 000.
+        // При сбросе фильтров устанавливаем границы текущего месяца и стандартный диапазон сумм.
         public void SetDefaultIncomeFilters()
         {
-            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0,0,0);
+            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0, 0, 0);
             DateTime finishDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month), 23, 59, 59);
 
             _formMain.dateTimePickerIncomesStartDate.Value = startDateTime;
@@ -54,9 +57,10 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         }
 
 
+        // Проверяем фильтры и заменяем строки таблицы доходов результатом выборки.
         public void RefreshIncomesDataGridByFilters()
         {
-            
+
             DateTime startDateTime = _formMain.dateTimePickerIncomesStartDate.Value;
             DateTime finishDateTime = _formMain.dateTimePickerIncomesFinishDate.Value;
 
@@ -90,21 +94,20 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
-            // Обновляем строки таблицы после проверки дат и обеих границ суммы.
             List<Income> filteredIncomes = _db.GetRepositoryIncomes().GetIncomesByFilters(startDateTime, finishDateTime, categoryId, moneyFrom, moneyTo);
 
             _formMain.dataGridViewIncomes.Rows.Clear();
 
             foreach (Income income in filteredIncomes)
             {
-                _formMain.dataGridViewIncomes.Rows.Add(income.Id,income.OccurredAt, income.Category.Name, income.Comment, income.Money);
+                _formMain.dataGridViewIncomes.Rows.Add(income.Id, income.OccurredAt, income.Category.Name, income.Comment, income.Money);
             }
         }
 
         public DialogResult ShowDialogFormAddIncome()
-        { 
+        {
             FormAddIncome formAddIncome = new FormAddIncome();
-            
+
             return formAddIncome.ShowDialog();
         }
         #endregion
@@ -114,7 +117,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         {
             _formMain.comboBoxOutcomesCategories.Items.Clear();
 
-            // У пункта «Все» служебный ID 0, который репозиторий распознаёт при фильтрации.
+            // Нулевой ID означает выбор всех категорий в фильтре.
             _formMain.comboBoxOutcomesCategories.Items.Add(new OutcomeCategory { Id = 0, Name = "Все" });
 
             foreach (OutcomeCategory category in _db.GetRepositoryOutcomesCategories().GetAllCategories())
@@ -126,10 +129,10 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             _formMain.comboBoxOutcomesCategories.SelectedIndex = 0;
         }
 
-        // По умолчанию показываем расходы за текущий месяц с суммой от 0 до 1 000 000.
+        // При сбросе фильтров устанавливаем границы текущего месяца и стандартный диапазон сумм.
         public void SetDefaultOutcomeFilters()
         {
-            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0,0,0);
+            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0, 0, 0);
             DateTime finishDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month), 23, 59, 59);
 
             _formMain.dateTimePickerOutcomesStartDate.Value = startDateTime;
@@ -143,9 +146,10 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         }
 
 
+        // Проверяем фильтры и заменяем строки таблицы расходов результатом выборки.
         public void RefreshOutcomesDataGridByFilters()
         {
-            
+
             DateTime startDateTime = _formMain.dateTimePickerOutcomesStartDate.Value;
             DateTime finishDateTime = _formMain.dateTimePickerOutcomesFinishDate.Value;
 
@@ -179,21 +183,20 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
-            // Обновляем строки таблицы после проверки дат и обеих границ суммы.
             List<Outcome> filteredOutcomes = _db.GetRepositoryOutcomes().GetOutcomesByFilters(startDateTime, finishDateTime, categoryId, moneyFrom, moneyTo);
 
             _formMain.dataGridViewOutcomes.Rows.Clear();
 
             foreach (Outcome outcome in filteredOutcomes)
             {
-                _formMain.dataGridViewOutcomes.Rows.Add(outcome.Id,outcome.OccurredAt, outcome.Category.Name, outcome.Comment, outcome.Money);
+                _formMain.dataGridViewOutcomes.Rows.Add(outcome.Id, outcome.OccurredAt, outcome.Category.Name, outcome.Comment, outcome.Money);
             }
         }
 
         public DialogResult ShowDialogFormAddOutcome()
-        { 
+        {
             FormAddOutcome formAddOutcome = new FormAddOutcome();
-            
+
             return formAddOutcome.ShowDialog();
         }
         #endregion
@@ -212,11 +215,12 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             }
 
             int id = Convert.ToInt32(_formMain.dataGridViewIncomes.CurrentCell.OwningRow.Cells["ColumnId"].Value);
-            if (_db.GetRepositoryIncomes().DeleteIncomeById(id)==true)
+            if (_db.GetRepositoryIncomes().DeleteIncomeById(id) == true)
             {
                 MessageBox.Show("Успешно удалено!");
                 this.RefreshIncomesDataGridByFilters();
-            } else
+            }
+            else
             {
                 MessageBox.Show("Этого дохода уже нет! Обновите таблицу!");
             }
@@ -231,11 +235,12 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             }
 
             int id = Convert.ToInt32(_formMain.dataGridViewOutcomes.CurrentCell.OwningRow.Cells["ColumnOutcomeId"].Value);
-            if (_db.GetRepositoryOutcomes().DeleteOutcomeById(id)==true)
+            if (_db.GetRepositoryOutcomes().DeleteOutcomeById(id) == true)
             {
                 MessageBox.Show("Успешно удалено!");
                 this.RefreshOutcomesDataGridByFilters();
-            } else
+            }
+            else
             {
                 MessageBox.Show("Этого расхода уже нет! Обновите таблицу!");
             }
@@ -267,7 +272,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             int totalOutcomes = _db.GetRepositoryOutcomes().GetTotalOutcomesMoneyFromDateToDate(startDateTime, finishDateTime);
 
-            // Баланс за выбранный период равен разнице между общей суммой доходов и расходов.
+            // Баланс за период равен разнице между доходами и расходами.
             int result = totalIncomes - totalOutcomes;
 
             _formMain.textBoxBalanceTotalIncomes.Text = totalIncomes.ToString();
@@ -276,6 +281,171 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             _formMain.textBoxBalanceResult.Text = result.ToString();
         }
+
+        public void RefreshChartBalanceIncomes()
+        {
+            DateTime startDateTime = _formMain.dateTimePickerBalanceStartDate.Value;
+            DateTime finishDateTime = _formMain.dateTimePickerBalanceFinishDate.Value;
+
+            if (finishDateTime < startDateTime)
+            {
+                MessageBox.Show("Введите корректный диапазон дат. Дата 'до' не может быть раньш даты 'от'");
+                return;
+            }
+
+            List<IncomeByCategory> incomesByCategory = _db.GetRepositoryIncomes().GetIncomesByCategoryFromDateToDate(startDateTime, finishDateTime);
+
+            // Пересоздаём серию, область построения и легенду для выбранного периода.
+            _formMain.chartBalanceIncomes.Series.Clear();
+            _formMain.chartBalanceIncomes.ChartAreas.Clear();
+
+            _formMain.chartBalanceIncomes.Legends.Clear();
+
+            ChartArea chartArea = new ChartArea("MainArea")
+            {
+                BackColor = Color.FromArgb(37, 37, 38)
+            };
+            _formMain.chartBalanceIncomes.ChartAreas.Add(chartArea);
+
+            Legend legend = new Legend("MainLegend")
+            {
+                BackColor = Color.FromArgb(37, 37, 38),
+                ForeColor = Color.White,
+                Docking = Docking.Right,
+                Alignment = StringAlignment.Center,
+                Font = new Font("Segoe UI", 10f)
+            };
+            _formMain.chartBalanceIncomes.Legends.Add(legend);
+
+            Series series = new Series("Categories")
+            {
+                ChartType = SeriesChartType.Doughnut,
+                ChartArea = "MainArea",
+                Legend = "MainLegend",
+                IsVisibleInLegend = true
+            };
+
+            series["DoughnutRadius"] = "40";
+            series.Label = "#PERCENT{P0}";
+            series.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+            series.LabelForeColor = Color.White;
+            series.LegendText = "#VALX\n#VALY руб.";
+
+            // У каждого сектора свой цвет. На секторе показана доля, в легенде — категория и сумма.
+            Color[] categoryColors = GenerateColors(incomesByCategory.Count);
+
+            foreach (IncomeByCategory incomeByCategory in incomesByCategory)
+            {
+                int pointIndex = series.Points.AddXY(incomeByCategory.CategoryName, incomeByCategory.TotalMoney);
+                series.Points[pointIndex].Color = categoryColors[pointIndex];
+            }
+
+            _formMain.chartBalanceIncomes.Series.Add(series);
+        }
+
+        public void RefreshChartBalanceOutcomes()
+        {
+            DateTime startDateTime = _formMain.dateTimePickerBalanceStartDate.Value;
+            DateTime finishDateTime = _formMain.dateTimePickerBalanceFinishDate.Value;
+
+            if (finishDateTime < startDateTime)
+            {
+                MessageBox.Show("Введите корректный диапазон дат. Дата 'до' не может быть раньш даты 'от'");
+                return;
+            }
+
+            List<OutcomeByCategory> outcomesByCategory = _db.GetRepositoryOutcomes().GetOutcomesByCategoryFromDateToDate(startDateTime, finishDateTime);
+
+            // Пересоздаём серию, область построения и легенду для выбранного периода.
+            _formMain.chartBalanceOutcomes.Series.Clear();
+            _formMain.chartBalanceOutcomes.ChartAreas.Clear();
+
+            _formMain.chartBalanceOutcomes.Legends.Clear();
+
+            ChartArea chartArea = new ChartArea("MainArea")
+            {
+                BackColor = Color.FromArgb(37, 37, 38)
+            };
+            _formMain.chartBalanceOutcomes.ChartAreas.Add(chartArea);
+
+            Legend legend = new Legend("MainLegend")
+            {
+                BackColor = Color.FromArgb(37, 37, 38),
+                ForeColor = Color.White,
+                Docking = Docking.Right,
+                Alignment = StringAlignment.Center,
+                Font = new Font("Segoe UI", 10f)
+            };
+            _formMain.chartBalanceOutcomes.Legends.Add(legend);
+
+            Series series = new Series("Categories")
+            {
+                ChartType = SeriesChartType.Doughnut,
+                ChartArea = "MainArea",
+                Legend = "MainLegend",
+                IsVisibleInLegend = true
+            };
+
+            series["DoughnutRadius"] = "40";
+            series.Label = "#PERCENT{P0}";
+            series.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+            series.LabelForeColor = Color.White;
+            series.LegendText = "#VALX\n#VALY руб.";
+
+            // У каждого сектора свой цвет. На секторе показана доля, в легенде — категория и сумма.
+            Color[] categoryColors = GenerateColors(outcomesByCategory.Count);
+
+            foreach (OutcomeByCategory outcomeByCategory in outcomesByCategory)
+            {
+                int pointIndex = series.Points.AddXY(outcomeByCategory.CategoryName, outcomeByCategory.TotalMoney);
+                series.Points[pointIndex].Color = categoryColors[pointIndex];
+            }
+
+            _formMain.chartBalanceOutcomes.Series.Add(series);
+        }
+
+        private Color[] GenerateColors(int count)
+        {
+            Color[] colors = new Color[count];
+            if (count == 0) return colors;
+
+            // Шаг по цветовому кругу (360 градусов делим на количество кусков)
+            double step = 360.0 / count;
+
+            for (int i = 0; i < count; i++)
+            {
+                // Начинаем с 210° (приятный синий), чтобы первый цвет был спокойным
+                double hue = (210 + i * step) % 360;
+                // Насыщенность 0.70 и светлота 0.50 дают сочные цвета, на которых хорошо читается белый текст
+                colors[i] = ColorFromHSL(hue, 0.70, 0.50);
+            }
+
+            return colors;
+        }
+
+        // Преобразуем оттенок, насыщенность и светлоту HSL в компоненты RGB.
+        private Color ColorFromHSL(double hue, double saturation, double lightness)
+        {
+            double c = (1 - Math.Abs(2 * lightness - 1)) * saturation;
+            double x = c * (1 - Math.Abs((hue / 60) % 2 - 1));
+            double m = lightness - c / 2;
+
+            double r = 0, g = 0, b = 0;
+
+            if (hue < 60) { r = c; g = x; b = 0; }
+            else if (hue < 120) { r = x; g = c; b = 0; }
+            else if (hue < 180) { r = 0; g = c; b = x; }
+            else if (hue < 240) { r = 0; g = x; b = c; }
+            else if (hue < 300) { r = x; g = 0; b = c; }
+            else { r = c; g = 0; b = x; }
+
+            return Color.FromArgb(
+                (int)Math.Round((r + m) * 255),
+                (int)Math.Round((g + m) * 255),
+                (int)Math.Round((b + m) * 255)
+            );
+        }
+
         #endregion
     }
 }

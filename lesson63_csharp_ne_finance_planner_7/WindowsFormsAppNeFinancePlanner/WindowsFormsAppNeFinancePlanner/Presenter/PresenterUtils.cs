@@ -8,7 +8,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 {
     internal class PresenterUtils
     {
-        // Принимаем целое число в заданном диапазоне, включая обе границы.
+        // Проверяем, что целое число входит в заданный диапазон, включая обе его границы.
         public static bool InputInt(string text, int minValue, int maxValue, out int result)
         {
             if (int.TryParse(text, out result) == true)
@@ -24,7 +24,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
         public static bool InputString(string text, int minLength, int maxLength, out string result)
         {
-            // Проверяем длину после удаления пробельных символов по краям.
+            // При проверке длины пропускаем пробельные символы по краям строки.
             text = text.Trim();
 
             if (text.Length >= minLength && text.Length <= maxLength)

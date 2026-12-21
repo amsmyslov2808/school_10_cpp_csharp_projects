@@ -70,7 +70,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                     continue;
                 }
 
-                // ID 0 соответствует пункту «Все» и отключает фильтр по категории.
+                // ID 0 соответствует пункту «Все», поэтому пропускаем проверку категории.
                 if (categoryId != 0 && outcome.Category.Id != categoryId)
                 {
                     continue;
@@ -87,6 +87,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return filteredOutcomes;
         }
 
+        // Выборка для вкладки баланса учитывает только период и включает обе его границы.
         public List<Outcome> GetOutcomesFromDateToDate(DateTime startDateTime, DateTime finishDateTime)
         {
             List<Outcome> filteredOutcomes = new List<Outcome>();
@@ -132,7 +133,7 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             return new List<string>(distinctCategories);
         }
 
-        // Для каждой категории, встречающейся за выбранный период, суммируем операции по её названию.
+        // Берём категории, встречающиеся в операциях за период, и суммируем операции по названию категории.
         public List<OutcomeByCategory> GetOutcomesByCategoryFromDateToDate(DateTime startDateTime, DateTime finishDateTime)
         {
             List<OutcomeByCategory> outcomesByCategory = new List<OutcomeByCategory>();
@@ -167,17 +168,17 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
         {
             StreamWriter writer = new StreamWriter(fileName);
 
-            // Первые две строки содержат число записей и последний выданный ID.
+            // В заголовке файла храним число записей и счётчик ID, чтобы продолжить нумерацию после загрузки.
             writer.WriteLine(_outcomes.Count);
             writer.WriteLine(_currentId);
 
             foreach (Outcome outcome in _outcomes)
             {
                 writer.WriteLine(outcome.Id);
-                // Формат O позволяет прочитать дату и время без зависимости от региональных настроек.
+                // Формат O сохраняет точность даты и сведения о часовом поясе независимо от текущей культуры.
                 writer.WriteLine(outcome.OccurredAt.ToString("O"));
                 writer.WriteLine(outcome.Category.Id);
-                // Экранируем обратные косые черты и переводы строк, чтобы комментарий занял одну строку файла.
+                // Экранируем обратные косые черты и переносы строк, чтобы весь комментарий занимал одну строку файла.
                 string comment = (outcome.Comment ?? string.Empty).Replace("\\", "\\\\").Replace("\r", "\\r").Replace("\n", "\\n");
                 writer.WriteLine(comment);
                 writer.WriteLine(outcome.Money);
@@ -209,9 +210,10 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                 DateTime occurredAt = DateTime.Parse(reader.ReadLine(), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
                 
                 int categoryId = int.Parse(reader.ReadLine());
-                // По сохранённому ID восстанавливаем ссылку на объект из справочника категорий.
+                // Восстанавливаем ссылку на категорию из общего справочника по сохранённому ID.
                 OutcomeCategory category = repositoryOutcomesCategories.GetById(categoryId);
 
+                // Восстанавливаем исходные переносы строк и обратные косые черты.
                 string comment = Regex.Unescape(reader.ReadLine());
 
                 int money = int.Parse(reader.ReadLine());

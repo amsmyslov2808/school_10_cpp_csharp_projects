@@ -18,6 +18,7 @@ namespace WindowsFormsAppNeFinancePlanner
             InitializeComponent();
         }
 
+        // Заполняем таблицы и вкладку баланса за текущий месяц при открытии формы.
         private void FormMain_Load(object sender, EventArgs e)
         {
             _presenter = new FormMainPresenter(this, Db.GetInstance());
@@ -33,6 +34,10 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.SetDefaultBalanceDates();
 
             _presenter.RefreshBalanceTextBoxesFromDateToDate();
+
+            _presenter.RefreshChartBalanceIncomes();
+
+            _presenter.RefreshChartBalanceOutcomes();
         }
 
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
@@ -47,7 +52,7 @@ namespace WindowsFormsAppNeFinancePlanner
         {
             if (_presenter.ShowDialogFormAddOutcome() == DialogResult.OK)
             {
-                // Перечитываем категории после закрытия диалога и восстанавливаем выбор, если категория ещё есть.
+                // Перечитываем категории после диалога и восстанавливаем выбор, если категория ещё существует.
                 object selectedCategory = comboBoxOutcomesCategories.SelectedItem;
                 _presenter.FillComboBoxOutcomeCategories();
                 comboBoxOutcomesCategories.SelectedIndex = Math.Max(0, comboBoxOutcomesCategories.Items.IndexOf(selectedCategory));
@@ -58,7 +63,6 @@ namespace WindowsFormsAppNeFinancePlanner
 
         private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
         {
-            // При закрытии главного окна записываем операции и категории в файлы.
             _presenter.SaveDataBeforeClose();
         }
 
@@ -94,14 +98,22 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.DeleteSelectedOutcome();
         }
 
+        // Обновляем итоговые суммы и обе диаграммы за выбранный период.
         private void buttonBalanceShowResult_Click(object sender, EventArgs e)
         {
             _presenter.RefreshBalanceTextBoxesFromDateToDate();
+
+            _presenter.RefreshChartBalanceIncomes();
+            _presenter.RefreshChartBalanceOutcomes();
         }
 
         private void buttonBalanceResetDates_Click(object sender, EventArgs e)
         {
             _presenter.SetDefaultBalanceDates();
+
+            _presenter.RefreshBalanceTextBoxesFromDateToDate();
+            _presenter.RefreshChartBalanceIncomes();
+            _presenter.RefreshChartBalanceOutcomes();
         }
     }
 }

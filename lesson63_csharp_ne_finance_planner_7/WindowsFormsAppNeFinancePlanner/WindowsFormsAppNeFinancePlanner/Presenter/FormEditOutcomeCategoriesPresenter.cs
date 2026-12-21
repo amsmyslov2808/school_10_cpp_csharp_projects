@@ -75,7 +75,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
-            // Запрещаем удалять категорию, пока на неё ссылаются операции.
+            // Запрещаем удаление категории, пока на неё ссылается хотя бы одна операция.
             if (_db.GetRepositoryOutcomes().HasOutcomesByCategoryId(selectedCategory.Id) == true)
             {
                 MessageBox.Show("Ошибка. Невозможно удалить категорию, так как она используется в расходах");
@@ -117,7 +117,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
-            // Операции ссылаются на тот же объект категории, поэтому при переименовании их ID и связи сохраняются.
+            // Операции ссылаются на тот же объект категории и сразу получают новое название.
             selectedCategory.Name = newName;
 
             MessageBox.Show($"Категория успешно переименована в '{newName}'");

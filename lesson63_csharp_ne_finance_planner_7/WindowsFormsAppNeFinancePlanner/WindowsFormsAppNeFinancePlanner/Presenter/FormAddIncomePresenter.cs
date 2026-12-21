@@ -37,7 +37,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
         }
 
-        // Проверяем поля дохода перед добавлением записи в общий репозиторий.
+        // Проверяем дату, сумму и длину комментария перед добавлением записи.
         public void AddIncome()
         {
             DateTime occurredAt = _formAddIncome.dateTimePickerOccurredAt.Value;
@@ -65,6 +65,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
+            // Репозиторий присваивает записи новый ID. Запись попадёт в файл при сохранении данных.
             _db.GetRepositoryIncomes().AddIncome(new Income
             {
                 OccurredAt = occurredAt,
@@ -75,7 +76,6 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             MessageBox.Show("Доход успешно добавлен");
 
-            // После успешного добавления готовим форму к вводу следующей операции.
             _formAddIncome.textBoxMoney.Clear();
             _formAddIncome.richTextBoxComment.Clear();
 

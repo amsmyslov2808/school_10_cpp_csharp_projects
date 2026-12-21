@@ -46,7 +46,7 @@ namespace WindowsFormsAppNeFinancePlanner.View
 
         private void FormEditIncomeCategories_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Результат OK сообщает вызвавшей форме, что ей нужно обновить список или таблицу.
+            // DialogResult.OK просит родительскую форму перечитать список категорий.
             if (hasChanges == true)
             {
                 DialogResult = DialogResult.OK;

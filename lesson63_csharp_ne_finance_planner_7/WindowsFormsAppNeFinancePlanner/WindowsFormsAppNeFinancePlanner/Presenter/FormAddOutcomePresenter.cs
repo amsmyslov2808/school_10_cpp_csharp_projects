@@ -40,7 +40,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
         }
 
-        // Проверяем поля расхода перед добавлением записи в общий репозиторий.
+        // Проверяем дату, сумму и длину комментария перед добавлением записи.
         public void AddOutcome()
         {
             DateTime occurredAt = _formAddOutcome.dateTimePickerOccurredAt.Value;
@@ -73,6 +73,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
+            // Репозиторий присваивает записи новый ID. Запись попадёт в файл при сохранении данных.
             _db.GetRepositoryOutcomes().AddOutcome(new Outcome
             {
                 OccurredAt = occurredAt,
@@ -83,7 +84,6 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             MessageBox.Show("Расход успешно добавлен");
 
-            // После успешного добавления готовим форму к вводу следующей операции.
             _formAddOutcome.textBoxMoney.Clear();
             _formAddOutcome.richTextBoxComment.Clear();
 

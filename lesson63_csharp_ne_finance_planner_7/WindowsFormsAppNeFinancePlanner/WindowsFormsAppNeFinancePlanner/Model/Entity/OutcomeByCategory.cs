@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Entity
 {
-    // Итоговая сумма расходов по одной категории за выбранный период.
+    // Итоговая сумма расходов одной категории за выбранный период. Соответствует одному сектору диаграммы.
     internal class OutcomeByCategory
     {
         public string CategoryName { get; set; }

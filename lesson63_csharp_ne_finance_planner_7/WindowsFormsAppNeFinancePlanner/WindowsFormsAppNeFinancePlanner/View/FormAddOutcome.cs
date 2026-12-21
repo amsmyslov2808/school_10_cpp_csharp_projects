@@ -52,7 +52,7 @@ namespace WindowsFormsAppNeFinancePlanner.View
 
         private void FormAddOutcome_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Результат OK сообщает вызвавшей форме, что ей нужно обновить список или таблицу.
+            // DialogResult.OK сообщает главной форме, что пора обновить таблицу.
             if (hasChanges == true)
             {
                 DialogResult = DialogResult.OK;
